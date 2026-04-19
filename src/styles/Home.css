@@ -1,0 +1,161 @@
+.home-container {
+  max-width: 1280px; margin: 0 auto; padding: 48px 32px;
+}
+
+/* ── Header ── */
+.home-header { margin-bottom: 36px; }
+
+.home-header h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800; line-height: 1.15; margin-bottom: 6px;
+  color: var(--text);
+}
+
+.home-subtitle {
+  font-size: 0.85rem; color: var(--text-2); margin-bottom: 20px;
+}
+
+/* ── Barre recherche ── */
+.search-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 999px; padding: 10px 20px; max-width: 400px;
+  transition: all 0.2s;
+}
+.search-bar:focus-within {
+  border-color: rgba(0,191,255,0.4);
+  box-shadow: 0 0 0 3px rgba(0,191,255,0.07);
+}
+.search-icon { font-size: 0.9rem; opacity: 0.4; flex-shrink: 0; }
+.search-input {
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--text); font-size: 0.87rem; font-family: inherit;
+}
+.search-input::placeholder { color: var(--text-3); }
+.search-clear {
+  font-size: 0.75rem; color: var(--text-3); padding: 3px 7px;
+  border-radius: 4px; transition: all 0.15s;
+}
+.search-clear:hover { color: var(--text); background: var(--glass-bg-2); }
+
+/* ── Grille ── */
+.missions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+/* ── Carte mission ── */
+.mission-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0,191,255,0.1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: all 0.22s ease;
+  box-shadow: var(--shadow);
+}
+
+.mission-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0,191,255,0.3);
+  box-shadow: var(--shadow-lg), 0 0 24px rgba(0,191,255,0.07);
+  background: var(--bg-card-2);
+}
+
+/* Patch */
+.card-patch {
+  background: rgba(0,0,0,0.2);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; min-height: 110px;
+  border-bottom: 1px solid rgba(0,191,255,0.08);
+  position: relative; overflow: hidden;
+}
+.card-patch::after {
+  content: '';
+  position: absolute; width: 80px; height: 80px;
+  background: radial-gradient(circle, rgba(0,191,255,0.1), transparent 70%);
+  border-radius: 50%; filter: blur(14px);
+}
+.card-patch img {
+  width: 76px; height: 76px; object-fit: contain;
+  position: relative; z-index: 1;
+  filter: drop-shadow(0 0 10px rgba(0,191,255,0.3));
+  transition: all 0.3s ease;
+}
+.mission-card:hover .card-patch img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 16px rgba(0,191,255,0.5));
+}
+.patch-placeholder { font-size: 2.4rem; opacity: 0.18; position: relative; z-index: 1; }
+
+/* Corps */
+.card-body {
+  padding: 20px 22px 14px;
+  flex: 1; display: flex; flex-direction: column; gap: 8px;
+}
+.card-title {
+  font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.3;
+}
+.card-date, .card-flight {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; color: var(--text-2);
+}
+
+/* Statuts */
+.card-status {
+  display: inline-flex; align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; font-weight: 600;
+  padding: 3px 10px; border-radius: 20px; width: fit-content; margin-top: 2px;
+}
+.status-success { background: rgba(52,211,153,0.1);  color: var(--green); border: 1px solid rgba(52,211,153,0.25); }
+.status-failure { background: rgba(248,113,113,0.1); color: var(--red);   border: 1px solid rgba(248,113,113,0.25); }
+.status-unknown { background: rgba(0,191,255,0.08);  color: var(--cyan);  border: 1px solid rgba(0,191,255,0.2); }
+
+.card-details {
+  font-size: 0.79rem; color: var(--text-3); line-height: 1.55; flex: 1; margin-top: 2px;
+}
+
+/* Bouton "Voir détails" — comme sur le screenshot */
+.card-link {
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 20px 18px;
+  padding: 10px 20px;
+  background: var(--cyan);
+  color: #05090f;
+  font-size: 0.82rem; font-weight: 700;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+  width: fit-content;
+}
+.card-link:hover {
+  background: var(--cyan-light);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px var(--cyan-glow);
+  text-decoration: none; color: #05090f;
+}
+
+/* ── No results ── */
+.no-results {
+  grid-column: 1/-1; text-align: center;
+  padding: 60px; color: var(--text-3); font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .home-container { padding: 28px 16px; }
+  .missions-grid { grid-template-columns: 1fr; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

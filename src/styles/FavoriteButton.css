@@ -1,0 +1,44 @@
+.fav-wrapper { display: flex; align-items: center; gap: 10px; }
+
+.fav-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: var(--radius-sm);
+  font-size: 0.84rem; font-weight: 600;
+  cursor: pointer; transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+  border: 1px solid; font-family: inherit;
+}
+
+.fav-inactive {
+  background: transparent; color: var(--text-2); border-color: var(--border);
+}
+.fav-inactive:hover {
+  border-color: rgba(0,191,255,0.35); color: var(--cyan);
+  background: var(--sky-pale); transform: scale(1.04);
+}
+
+.fav-active {
+  background: rgba(0,191,255,0.1); color: var(--cyan);
+  border-color: rgba(0,191,255,0.35);
+  box-shadow: 0 0 16px rgba(0,191,255,0.12);
+}
+.fav-active:hover {
+  background: transparent; color: var(--text-2);
+  border-color: var(--border); transform: scale(0.97); box-shadow: none;
+}
+
+.fav-star { font-size: 1rem; transition: transform 0.3s ease; }
+.fav-btn:hover .fav-star { transform: rotate(20deg) scale(1.2); }
+
+.fav-feedback {
+  font-size: 0.78rem; font-weight: 600; color: var(--cyan);
+  text-shadow: 0 0 10px rgba(0,191,255,0.5);
+  animation: fadeInOut 1.8s ease both;
+}
+
+@keyframes fadeInOut {
+  0%   { opacity: 0; transform: translateY(-4px); }
+  20%  { opacity: 1; transform: translateY(0); }
+  80%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
